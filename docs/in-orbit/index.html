@@ -156,9 +156,23 @@ nav a[aria-current="page"] { color: var(--gold); }
   .story-row h2 { margin-bottom: 0; }
 }
 
+/* 星空與流星 */
+body { isolation: isolate; }
+.meteor-sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: radial-gradient(ellipse at 50% 90%, #17263e 0%, #090e16 72%); }
+.meteor-sky::before, .meteor-sky::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle, #fff 1px, transparent 1.7px), radial-gradient(circle, #b9cfff 1px, transparent 1.6px); background-size: 131px 119px, 193px 173px; background-position: 14px 23px, 77px 60px; opacity: .45; animation: star-shimmer 5s ease-in-out infinite alternate; }
+.meteor-sky::after { background-position: 60px 83px, 24px 12px; opacity: .22; animation-delay: -2.5s; }
+.meteor-sky i { position: absolute; top: var(--top); left: var(--left); width: var(--length); height: 2px; border-radius: 50%; background: linear-gradient(90deg, transparent, #c8d9ff 75%, #fff); box-shadow: 0 0 8px #bdd5ff; opacity: 0; transform: rotate(-35deg); animation: shooting-star var(--duration) linear var(--delay) infinite; }
+@keyframes star-shimmer { from { opacity: .18; } to { opacity: .55; } }
+@keyframes shooting-star { 0% { opacity: 0; transform: rotate(-35deg) translateX(0); } 3% { opacity: .9; } 13% { opacity: .75; } 25%,100% { opacity: 0; transform: rotate(-35deg) translateX(-65vw); } }
+.about { background: #101725cc; }
+.midterm-embed { margin-top: clamp(50px, 8vw, 100px); border-top: 1px solid var(--line); padding-top: 40px; }
+.midterm-embed iframe { display: block; width: 100%; height: 1100px; border: 1px solid var(--line); border-radius: 12px; background: #050505; }
+.midterm-embed p { max-width: 55ch; }
+@media (prefers-reduced-motion: reduce) { .meteor-sky::before, .meteor-sky::after, .meteor-sky i { animation: none; } .meteor-sky i { display: none; } }
+
 </style>
 </head>
-<body id="top">
+<body id="top"><div class="meteor-sky" aria-hidden="true"><i style="--top:5%;--left:85%;--length:155px;--duration:7s;--delay:-1s"></i><i style="--top:17%;--left:107%;--length:190px;--duration:9s;--delay:-4s"></i><i style="--top:31%;--left:77%;--length:130px;--duration:8s;--delay:-6s"></i><i style="--top:-5%;--left:58%;--length:175px;--duration:10s;--delay:-3s"></i><i style="--top:49%;--left:108%;--length:120px;--duration:11s;--delay:-8s"></i><i style="--top:4%;--left:125%;--length:200px;--duration:12s;--delay:-9s"></i><i style="--top:26%;--left:130%;--length:150px;--duration:9.5s;--delay:-2s"></i><i style="--top:58%;--left:95%;--length:155px;--duration:10.5s;--delay:-5s"></i></div>
   <a class="skip" href="#main">跳到主要內容</a>
   <header class="header">
     <div class="header-inner">
@@ -218,7 +232,7 @@ nav a[aria-current="page"] { color: var(--gold); }
           <div class="profile-links">
             <a class="button" href="https://instagram.com/chi.02_04">Instagram</a>
             <a class="button" href="https://threads.net/@chi.02_04">Threads</a>
-            <a class="button" href="https://kiwitsui1226-rgb.github.io/Tsuichi/11415706.html">查看期中作品</a>
+            <a class="button" href="about.html#midterm">查看期中作品</a>
           </div>
         </div>
       </div>
