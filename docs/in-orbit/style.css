@@ -160,3 +160,26 @@ body { isolation: isolate; }
 .midterm-embed iframe { display: block; width: 100%; height: 1100px; border: 1px solid var(--line); border-radius: 12px; background: #050505; }
 .midterm-embed p { max-width: 55ch; }
 @media (prefers-reduced-motion: reduce) { .meteor-sky::before, .meteor-sky::after, .meteor-sky i { animation: none; } .meteor-sky i { display: none; } }
+
+/* 讓流星跨越整個視窗，在各頁的深色背景上可見 */
+.meteor-sky { z-index: 2; background: transparent; }
+.meteor-sky::before, .meteor-sky::after { opacity: .28; }
+.meteor-sky i { left: 90vw; top: var(--top); width: clamp(100px, 30vw, 230px); height: 2px; background: linear-gradient(90deg, transparent, #a8c8ff 72%, #fff 100%); box-shadow: 0 0 9px #a9c8ff; animation-name: meteor-across; animation-duration: 5s; }
+.meteor-sky i::after { content: ""; position: absolute; right: 0; top: -2px; width: 5px; height: 5px; border-radius: 50%; background: white; box-shadow: 0 0 9px 2px #d8e6ff; }
+.meteor-sky i:nth-child(2n) { animation-duration: 6.5s; }
+.meteor-sky i:nth-child(3n) { animation-duration: 7.5s; }
+@keyframes meteor-across {
+  0% { opacity: 0; transform: translate(25vw, -10vh) rotate(-28deg); }
+  5% { opacity: 1; }
+  32% { opacity: .9; }
+  45%, 100% { opacity: 0; transform: translate(-135vw, 55vh) rotate(-28deg); }
+}
+@media (prefers-reduced-motion: reduce) { .meteor-sky i { display: none; } .meteor-sky::before, .meteor-sky::after { animation: none; } }
+.guestbook-form { display: grid; gap: 14px; max-width: 650px; }
+.guestbook-form label { display: grid; gap: 7px; color: var(--ivory); }
+.guestbook-form input, .guestbook-form textarea { width: 100%; padding: 12px; border: 1px solid #ffffff55; border-radius: 6px; background: #101a2a; color: var(--ivory); font: inherit; }
+.guestbook-form textarea { min-height: 120px; resize: vertical; }
+.guestbook-form button { justify-self: start; cursor: pointer; }
+.guestbook-note, .guestbook-status { font-size: .9rem; }
+.guestbook-list article { max-width: 650px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.guestbook-list p { margin-bottom: 0; white-space: pre-wrap; overflow-wrap: anywhere; }

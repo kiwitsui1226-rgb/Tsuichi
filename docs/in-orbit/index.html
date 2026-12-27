@@ -170,6 +170,29 @@ body { isolation: isolate; }
 .midterm-embed p { max-width: 55ch; }
 @media (prefers-reduced-motion: reduce) { .meteor-sky::before, .meteor-sky::after, .meteor-sky i { animation: none; } .meteor-sky i { display: none; } }
 
+/* 讓流星跨越整個視窗，在各頁的深色背景上可見 */
+.meteor-sky { z-index: 2; background: transparent; }
+.meteor-sky::before, .meteor-sky::after { opacity: .28; }
+.meteor-sky i { left: 90vw; top: var(--top); width: clamp(100px, 30vw, 230px); height: 2px; background: linear-gradient(90deg, transparent, #a8c8ff 72%, #fff 100%); box-shadow: 0 0 9px #a9c8ff; animation-name: meteor-across; animation-duration: 5s; }
+.meteor-sky i::after { content: ""; position: absolute; right: 0; top: -2px; width: 5px; height: 5px; border-radius: 50%; background: white; box-shadow: 0 0 9px 2px #d8e6ff; }
+.meteor-sky i:nth-child(2n) { animation-duration: 6.5s; }
+.meteor-sky i:nth-child(3n) { animation-duration: 7.5s; }
+@keyframes meteor-across {
+  0% { opacity: 0; transform: translate(25vw, -10vh) rotate(-28deg); }
+  5% { opacity: 1; }
+  32% { opacity: .9; }
+  45%, 100% { opacity: 0; transform: translate(-135vw, 55vh) rotate(-28deg); }
+}
+@media (prefers-reduced-motion: reduce) { .meteor-sky i { display: none; } .meteor-sky::before, .meteor-sky::after { animation: none; } }
+.guestbook-form { display: grid; gap: 14px; max-width: 650px; }
+.guestbook-form label { display: grid; gap: 7px; color: var(--ivory); }
+.guestbook-form input, .guestbook-form textarea { width: 100%; padding: 12px; border: 1px solid #ffffff55; border-radius: 6px; background: #101a2a; color: var(--ivory); font: inherit; }
+.guestbook-form textarea { min-height: 120px; resize: vertical; }
+.guestbook-form button { justify-self: start; cursor: pointer; }
+.guestbook-note, .guestbook-status { font-size: .9rem; }
+.guestbook-list article { max-width: 650px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.guestbook-list p { margin-bottom: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+
 </style>
 </head>
 <body id="top"><div class="meteor-sky" aria-hidden="true"><i style="--top:5%;--left:85%;--length:155px;--duration:7s;--delay:-1s"></i><i style="--top:17%;--left:107%;--length:190px;--duration:9s;--delay:-4s"></i><i style="--top:31%;--left:77%;--length:130px;--duration:8s;--delay:-6s"></i><i style="--top:-5%;--left:58%;--length:175px;--duration:10s;--delay:-3s"></i><i style="--top:49%;--left:108%;--length:120px;--duration:11s;--delay:-8s"></i><i style="--top:4%;--left:125%;--length:200px;--duration:12s;--delay:-9s"></i><i style="--top:26%;--left:130%;--length:150px;--duration:9.5s;--delay:-2s"></i><i style="--top:58%;--left:95%;--length:155px;--duration:10.5s;--delay:-5s"></i></div>
@@ -232,7 +255,7 @@ body { isolation: isolate; }
           <div class="profile-links">
             <a class="button" href="https://instagram.com/chi.02_04">Instagram</a>
             <a class="button" href="https://threads.net/@chi.02_04">Threads</a>
-            <a class="button" href="about.html#midterm">查看期中作品</a>
+            <a class="button" href="contact.html">社群與留言板</a>
           </div>
         </div>
       </div>
