@@ -129,18 +129,41 @@ dd { margin: 0; overflow-wrap: anywhere; }
   a, button, .pet-button, .pet-button:active { cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDM2IDM2Ij48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImciPjxzdG9wIHN0b3AtY29sb3I9IiNmZmZkZjEiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iI2ZmZjVjNyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U5YmE3NiIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxjaXJjbGUgY3g9IjE4IiBjeT0iMTgiIHI9IjE0LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y3ZDc5ZSIgc3Ryb2tlLW9wYWNpdHk9Ii44IiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMTggMy41YzEuNjUgNy4zIDQuMiAxMS4wNSAxMS41IDE0LjVDMjIuMiAxOS43IDE5LjY1IDIzLjMgMTggMzAuNSAxNi4zNSAyMy4zIDEzLjggMTkuNyA2LjUgMTggMTMuOCAxNC41NSAxNi4zNSAxMC44IDE4IDMuNVoiIGZpbGw9InVybCgjZykiIHN0cm9rZT0iI2ZmZjBkMSIgc3Ryb2tlLXdpZHRoPSIuNzUiLz48Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSIyIiBmaWxsPSIjZmZmZGYyIi8+PC9zdmc+") 18 18, pointer; }
 }
 
+.header-inner { height: auto; min-height: var(--header); }
+nav a[aria-current="page"] { color: var(--gold); }
+.subpage-main { min-height: calc(100svh - var(--header) - 80px); max-width: 1600px; margin: auto; padding: clamp(54px, 9vw, 120px) var(--gutter) 110px; }
+.subpage-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: clamp(32px, 6vw, 90px); align-items: center; }
+.subpage-main h1 { font-size: clamp(3.5rem, 7vw, 7.5rem); letter-spacing: -.06em; margin-bottom: .32em; line-height: 1.05; }
+.subpage-main h1 span { font-size: .35em; line-height: 1.2; margin: .4em 0 0; letter-spacing: .01em; }
+.subpage-main h2 { font-size: clamp(1.4rem, 2vw, 2rem); margin: 0 0 12px; }
+.subpage-main p { max-width: 46ch; line-height: 1.9; color: var(--muted); }
+.subpage-main .eyebrow { color: var(--gold); }
+.subpage-content { max-width: 980px; margin: clamp(45px, 7vw, 90px) auto 0; }
+.story-row { display: grid; grid-template-columns: minmax(150px, .5fr) minmax(0, 1fr); gap: 20px; padding: 30px 0; border-top: 1px solid var(--line); }
+.story-row p { margin: 0; }
+.orbit-art { aspect-ratio: 1; position: relative; overflow: hidden; border: 1px solid var(--line); background: radial-gradient(ellipse at 50% 50%, #223355, #0b111d 70%); }
+.subpage-profile { max-width: 470px; }
+.contact-list a { text-decoration: none; color: var(--ivory); overflow-wrap: anywhere; }
+.contact-list a:hover { color: var(--gold); }
+@media (max-width: 760px) {
+  .header-inner { padding-block: 10px; flex-wrap: wrap; }
+  nav { width: 100%; gap: 0; justify-content: space-between; font-size: .85rem; }
+  .subpage-hero { grid-template-columns: 1fr; }
+  .subpage-main h1 { font-size: clamp(3.4rem, 13vw, 5.5rem); }
+  .subpage-main h1 span { display: block; font-size: .35em; margin: .4em 0 0; }
+  .orbit-art { max-width: 450px; width: 100%; }
+  .story-row { grid-template-columns: 1fr; gap: 5px; }
+  .story-row h2 { margin-bottom: 0; }
+}
+
 </style>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到主要內容</a>
   <header class="header">
     <div class="header-inner">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✦</span> TSUI EN CHI</a>
-      <nav aria-label="網站導覽">
-        <a href="#orbit">星軌</a>
-        <a href="#about">關於我</a>
-        <a class="midterm-nav" href="https://kiwitsui1226-rgb.github.io/Tsuichi/11415706.html">期中作品</a>
-      </nav>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span> TSUI EN CHI</a>
+      <nav aria-label="網站導覽"><a href="index.html" aria-current="page">首頁</a><a href="concept.html">設計理念</a><a href="experience.html">互動體驗</a><a href="about.html">關於我</a><a href="contact.html">聯絡方式</a></nav>
     </div>
   </header>
   <main id="main">
